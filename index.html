@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="面向本科生的群落生态学互动实验，探索两个物种如何在有限资源下竞争与共存。">
+  <title>群落生态学 · 生态学实验室</title>
+  <link rel="stylesheet" href="styles.css">
+  <script src="app.js" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div class="shell header-inner">
+      <a class="brand" href="#intro"><span class="brand-mark" aria-hidden="true">❧</span>生态学实验室</a>
+      <nav aria-label="主导航">
+        <a href="#intro">群落生态学</a><a href="#experiment">竞争实验</a><a href="#theory">模型原理</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="shell">
+    <section class="hero" id="intro" aria-labelledby="hero-title">
+      <div class="hero-copy">
+        <p class="eyebrow" lang="en">COMMUNITY ECOLOGY</p>
+        <h1 id="hero-title">群落生态学<span>物种如何共存？</span></h1>
+        <p class="intro">一片草地上，两种植物共享阳光、水分和生长空间。资源有限时，它们会长期共存，还是其中一种会逐渐消失？群落生态学研究的正是这些物种之间的相互作用。</p>
+        <a class="button primary" href="#experiment">开始竞争实验 <span aria-hidden="true">↓</span></a>
+      </div>
+      <div class="hero-image" role="img" aria-label="林下共生的蕨类、苔藓和细小野花"></div>
+    </section>
+
+    <section class="experiment" id="experiment" aria-labelledby="experiment-title">
+      <div class="section-heading">
+        <div><p class="eyebrow" lang="en">INTERACTIVE MODEL</p><h2 id="experiment-title">物种竞争实验</h2></div>
+        <p>拖动滑块，观察两个物种的种群曲线如何变化。</p>
+      </div>
+      <div class="lab">
+        <form class="controls panel" id="parameters">
+          <div class="panel-heading"><h3>模型参数</h3><button type="reset">恢复默认</button></div>
+          <fieldset>
+            <legend>初始种群数量</legend>
+            <div class="slider a"><label for="initial-a">物种 A</label><output id="value-initial-a" for="initial-a">30</output><input id="initial-a" type="range" min="0" max="150" value="30"></div>
+            <div class="slider b"><label for="initial-b">物种 B</label><output id="value-initial-b" for="initial-b">45</output><input id="initial-b" type="range" min="0" max="150" value="45"></div>
+          </fieldset>
+          <fieldset>
+            <legend>种间竞争系数</legend>
+            <div class="slider a"><label for="alpha">B 对 A 的影响（α）</label><output id="value-alpha" for="alpha">0.40</output><input id="alpha" type="range" min="0" max="2" step="0.05" value="0.40"></div>
+            <div class="slider b"><label for="beta">A 对 B 的影响（β）</label><output id="value-beta" for="beta">0.70</output><input id="beta" type="range" min="0" max="2" step="0.05" value="0.70"></div>
+          </fieldset>
+          <p class="constants">固定参数<br>增长率 r<sub>A</sub> = 0.8、r<sub>B</sub> = 0.6<br>环境容纳量 K<sub>A</sub> = K<sub>B</sub> = 100</p>
+        </form>
+        <figure class="chart-panel panel">
+          <div class="panel-heading chart-heading"><h3>种群数量变化</h3><div class="legend"><span class="key a">物种 A</span><span class="key b">物种 B</span></div></div>
+          <canvas id="chart" role="img" aria-label="两个物种随时间变化的种群数量折线图" aria-describedby="chart-summary"></canvas>
+          <figcaption id="chart-summary"></figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="theory" id="theory" aria-labelledby="theory-title">
+      <p class="eyebrow" lang="en">THE ECOLOGY BEHIND THE MODEL</p>
+      <h2 id="theory-title">模型原理</h2>
+      <p class="theory-intro">Lotka–Volterra 竞争模型从单物种的逻辑斯蒂增长出发，把另一个物种对共享资源的消耗计入当前物种的增长方程。</p>
+      <div class="theory-grid">
+        <article class="panel explain">
+          <h3>如何读懂方程</h3>
+          <div class="equations">
+            <p>dN<sub>A</sub>/dt = r<sub>A</sub>N<sub>A</sub> [1 − (N<sub>A</sub> + αN<sub>B</sub>)/K<sub>A</sub>]</p>
+            <p>dN<sub>B</sub>/dt = r<sub>B</sub>N<sub>B</sub> [1 − (N<sub>B</sub> + βN<sub>A</sub>)/K<sub>B</sub>]</p>
+          </div>
+          <p><var>N</var> 是种群数量，<var>r</var> 是低密度时的内禀增长率，<var>K</var> 是物种独自生存时的环境容纳量。α 表示一个 B 个体相当于多少个 A 个体的竞争压力，β 表示反方向的压力。</p>
+        </article>
+        <article class="panel explain">
+          <h3>为什么会有不同结果？</h3>
+          <p>在本实验中，两物种的环境容纳量相同。如果两个物种起初都存在，且两个竞争系数都小于 1，双方都能在自身稀少、对方接近容纳量时增长，因而可稳定共存。</p>
+          <p>当一个系数大于 1、另一个小于 1 时，受到较强种间竞争的物种最终被排斥。当两个系数都大于 1 时，双方都难以在稀少时入侵，长期结果可能取决于初始种群数量。初始数量设为 0 时，该物种会一直缺席，因为模型没有加入迁入。</p>
+        </article>
+      </div>
+      <aside class="questions">
+        <h3>试一试</h3>
+        <ol>
+          <li>保持其他默认参数，只把 α 调到 1.60。物种 A 的曲线如何变化？</li>
+          <li>将 α 和 β 都调到 1.50，先比较 A 初始 90、B 初始 10 的情况，再交换两者的初始数量。哪个物种占优势？</li>
+        </ol>
+      </aside>
+    </section>
+  </main>
+  <footer class="site-footer"><div class="shell"><span>生态学实验室</span><a href="#intro">返回顶部 ↑</a></div></footer>
+</body>
+</html>
